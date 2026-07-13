@@ -4,7 +4,6 @@ import pickle
 import numpy as np
 import os
 
-# ── Load the saved model ──────────────────────────────────────────
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model", "model.pkl")
 with open(MODEL_PATH, "rb") as f:
     model = pickle.load(f)
@@ -15,7 +14,7 @@ class LabeledSlider(tk.LabelFrame):
 
         self.var = tk.DoubleVar(value=default)
 
-        # -- Slider --
+        # SLider 
         slider = ttk.Scale(self, from_=from_, to=to, orient="horizontal", variable=self.var,  command=self._on_slide)
         slider.pack(fill="x", pady=(0, 4))
 
@@ -25,7 +24,7 @@ class LabeledSlider(tk.LabelFrame):
         tk.Label(range_frame, text=str(from_), font=("Segoe UI", 8), fg="grey").pack(side="left")
         tk.Label(range_frame, text=str(to), font=("Segoe UI", 8), fg="grey").pack(side="right")
 
-        # -- Entry box --
+        #etry box
         self.entry_var = tk.StringVar(value=str(int(default)))
         entry = tk.Entry(self, textvariable=self.entry_var, width=7, justify="center", font=("Segoe UI", 10), relief="solid")
         entry.pack(pady=(6, 0))
@@ -41,22 +40,18 @@ class LabeledSlider(tk.LabelFrame):
         try:
             self.var.set(float(self.entry_var.get()))
         except ValueError:
-            pass  # ignore bad input
+            pass 
 
     def get(self):
         """Return the current integer value."""
         return int(self.var.get())
 
 
-# ════════════════════════════════════════════════════════════════
-#  Main Window
-# ════════════════════════════════════════════════════════════════
 root = tk.Tk()
 root.title("House Price Predictor")
 root.resizable(False, False)
 root.configure(bg="#F4F6FB")
 
-# ── Title ────────────────────────────────────────────────────────
 title_frame = tk.Frame(root, bg="#F4F6FB")
 title_frame.pack(pady=(20, 10))
 
@@ -71,12 +66,10 @@ area_slider    = LabeledSlider(sliders_frame, "GrLivArea  (sq ft)", from_=334, t
 bedroom_slider = LabeledSlider(sliders_frame, "BedroomAbvGr  (Bedrooms)", from_=0, to=8, default=3, bg="#F4F6FB")
 bath_slider    = LabeledSlider(sliders_frame, "FullBath  (Full Bathrooms)", from_=0, to=4, default=2, bg="#F4F6FB")
 
-# Place side-by-side
-area_slider   .grid(row=0, column=0, padx=10, pady=6, sticky="ew")
+area_slider.grid(row=0, column=0, padx=10, pady=6, sticky="ew")
 bedroom_slider.grid(row=0, column=1, padx=10, pady=6, sticky="ew")
-bath_slider   .grid(row=0, column=2, padx=10, pady=6, sticky="ew")
+bath_slider.grid(row=0, column=2, padx=10, pady=6, sticky="ew")
 
-# ── Predict button ────────────────────────────────────────────────
 result_var = tk.StringVar(value="—")
 
 def predict():
@@ -86,7 +79,6 @@ def predict():
 
 tk.Button(root, text="Predict Sale Price", command=predict, font=("Segoe UI", 12, "bold"), bg="#5B5FEF", fg="white", relief="flat", padx=20, pady=10, cursor="hand2").pack(pady=(10, 6))
 
-# ── Result label ──────────────────────────────────────────────────
 tk.Label(root, text="Estimated Sale Price", font=("Segoe UI", 10), fg="grey", bg="#F4F6FB").pack()
 tk.Label(root, textvariable=result_var, font=("Georgia", 32, "bold"), fg="#5B5FEF", bg="#F4F6FB").pack(pady=(4, 20))
 
